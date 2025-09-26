@@ -1,8 +1,18 @@
 const express = require('express');
 const { resolve } = require('path');
+const connectDB = require('./config/db')
+const cors = require('cors')
+const tasksRouter = require('./route/RegRoute')
 
 const app = express();
 const port = 3010;
+
+
+app.use(express.json())
+app.use(cors())
+connectDB()
+
+app.use('/api/reg',tasksRouter)
 
 app.use(express.static('static'));
 
